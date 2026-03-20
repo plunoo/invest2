@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and account balance",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "balance": { "type": "number", "description": "Current wallet balance" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "balance", "role"]
+    },
+    "Investment": {
+      "title": "Investment",
+      "description": "Active investment plans for a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tierId": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "startDate": { "type": "string", "format": "date-time" },
+        "lastProfitDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tierId", "amount", "status", "startDate"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial transactions (deposits, withdrawals, profits)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal", "profit"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "completed"] },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount", "status", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/investments/{investmentId}": {
+      "schema": "Investment",
+      "description": "All investments"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "All transactions"
+    }
+  }
+}
